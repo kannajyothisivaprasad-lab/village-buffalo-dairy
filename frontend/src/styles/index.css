@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --saffron: #FF9933;
+    --white: #FFFFFF;
+    --green: #138808;
+    --bg-cream: #F9FAF7;
+    --text-main: #252525;
+    --text-muted: #737373;
+    --border-line: #E8E8E8;
+  }
+
+  * {
+    border-color: #E8E8E8;
+  }
+
+  body {
+    background-color: #F9FAF7;
+    color: #252525;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus,
+  button:focus-visible {
+    outline: 2px solid #FF9933;
+    outline-offset: 1px;
+  }
+}
+
+@layer components {
+  .tricolor-hairline {
+    background: linear-gradient(90deg, #FF9933 0%, #FF9933 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #138808 66.66%, #138808 100%);
+  }
+
+  .dairy-card {
+    @apply bg-white rounded-2xl border border-line shadow-card;
+  }
+
+  .btn-saffron {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-saffron px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-saffron-hover disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-green {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-indiaGreen px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indiaGreen-hover disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-chakra {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    background-color: #0A2472;
+  }
+  .btn-chakra:hover:not(:disabled) {
+    background-color: #071A54;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-saffron focus:outline-none;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+}
+
+/* Custom subtle scrollbars (warm neutral, no blue) */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F9FAF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4D4D0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B0B0AA;
+}
+
+/* Print Layout Support (80mm Thermal, A5, Reports & Bills) */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .thermal-80mm {
+    width: 78mm !important;
+    max-width: 78mm !important;
+    margin: 0 auto !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  .a5-sheet {
+    width: 148mm !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+}
