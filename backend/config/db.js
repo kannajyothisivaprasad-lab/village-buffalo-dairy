@@ -1,6 +1,7 @@
 const mysql = require('mysql2/promise');
 const dotenv = require('dotenv');
 const path = require('path');
+const fs = require('fs');
 
 dotenv.config({ path: path.resolve(__dirname, '..', '.env') });
 
@@ -24,6 +25,9 @@ const dbConfig = {
   dateStrings: true,
   charset: 'utf8mb4',
   allowPublicKeyRetrieval,
+  ssl: {
+  rejectUnauthorized: true,
+},
 };
 
 const pool = mysql.createPool(dbConfig);
